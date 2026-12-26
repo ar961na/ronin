@@ -14,7 +14,8 @@ sys.path.append(osp.join(osp.dirname(osp.abspath(__file__)), '..'))
 
 from model_temporal import LSTMSeqNetwork
 from data_glob_heading import HeadingSequence, HeadingDataset
-from transformations import ComposeTransform, RandomHoriRotateSeq
+from data_phone_heading import PublicCourseSequence
+from transformations import ComposeTransform, RandomHoriRotateSeq, RandomTimeReverseSeq
 from metric import compute_heading_error
 from math_util import adjust_angle_array
 from utils import load_config
@@ -152,6 +153,9 @@ def get_dataset(root_dir, data_list, args, **kwargs):
         random_shift = args.step_size // 2
         shuffle = True
         transforms.append(RandomHoriRotateSeq(input_format, output_format))
+        if kwargs.get('time_reverse_p', 0) > 0:      # H9: backwards-walking augmentation
+            transforms.insert(0, RandomTimeReverseSeq(float(kwargs['time_reverse_p']),
+                                                      flip_target=kwargs.get('target', 'facing') == 'course'))
     elif mode == 'val':
         shuffle = True
     elif mode == 'test':
@@ -159,7 +163,8 @@ def get_dataset(root_dir, data_list, args, **kwargs):
         grv_only = True
     transforms = ComposeTransform(transforms)
 
-    dataset = HeadingDataset(HeadingSequence, root_dir, data_list, args.cache_path, args.step_size, args.window_size,
+    seq_type = PublicCourseSequence if kwargs.get('dataset') == 'public_course' else HeadingSequence
+    dataset = HeadingDataset(seq_type, root_dir, data_list, args.cache_path, args.step_size, args.window_size,
                              random_shift=random_shift, transform=transforms,
                              shuffle=shuffle, grv_only=grv_only, **kwargs)
 
@@ -176,6 +181,8 @@ def get_model(args, mode='train', **kwargs):
     config = {}
     if kwargs.get('dropout'):
         config['dropout'] = kwargs.get('dropout')
+    if kwargs.get('bidirectional'):
+        config['bidirectional'] = True
     network = LSTMSeqNetwork(_input_channel, _output_channel, args.batch_size, _device, lstm_layers=args.layers, lstm_size=args.layer_size,
                              **config).to(_device)
 
@@ -202,14 +209,16 @@ def train(args, **kwargs):
     # Loading data
     start_t = time.time()
     train_dataset = get_dataset_from_list(args.data_dir, args.train_list, args, mode='train', **kwargs)
-    train_loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, drop_last=True)
+    train_loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, drop_last=True,
+                              num_workers=args.num_workers, persistent_workers=args.num_workers > 0)
     end_t = time.time()
 
     print('Training set loaded. Time usage: {:.3f}s'.format(end_t - start_t))
     val_dataset, val_loader = None, None
     if args.val_list is not None:
         val_dataset = get_dataset_from_list(args.data_dir, args.val_list, args, mode='val', **kwargs)
-        val_loader = DataLoader(val_dataset, batch_size=args.batch_size, shuffle=True, drop_last=True)
+        val_loader = DataLoader(val_dataset, batch_size=args.batch_size, shuffle=True, drop_last=True,
+                                num_workers=args.num_workers, persistent_workers=args.num_workers > 0)
         print('Validation set loaded')
 
     global _device
@@ -235,7 +244,7 @@ def train(args, **kwargs):
 
     network = get_model(args, **kwargs).to(_device)
     optimizer = torch.optim.Adam(network.parameters(), args.lr)
-    scheduler = ReduceLROnPlateau(optimizer, 'min', patience=10, factor=0.6, verbose=True, eps=1e-12)
+    scheduler = ReduceLROnPlateau(optimizer, 'min', patience=10, factor=0.6, eps=1e-12)
     quiet_mode = kwargs.get('quiet', False)
     use_scheduler = kwargs.get('use_scheduler', False)
 
@@ -250,7 +259,7 @@ def train(args, **kwargs):
 
     start_epoch = 0
     if args.continue_from is not None and osp.exists(args.continue_from):
-        checkpoints = torch.load(args.continue_from)
+        checkpoints = torch.load(args.continue_from, weights_only=False)
         start_epoch = checkpoints.get('epoch', 0)
         network.load_state_dict(checkpoints.get('model_state_dict'))
         optimizer.load_state_dict(checkpoints.get('optimizer_state_dict'))
@@ -380,9 +389,9 @@ def test(args, **kwargs):
 
     _device = torch.device(args.device if torch.cuda.is_available() else 'cpu')
     if _device.type == 'cpu':
-        checkpoint = torch.load(args.model_path, map_location=lambda storage, location: storage)
+        checkpoint = torch.load(args.model_path, map_location=lambda storage, location: storage, weights_only=False)
     else:
-        checkpoint = torch.load(args.model_path, map_location={model_data['device']: args.device})
+        checkpoint = torch.load(args.model_path, map_location={model_data['device']: args.device}, weights_only=False)
 
     seq_dataset = get_dataset(root_dir, test_data_list, args, mode='test', **kwargs)
 
@@ -406,7 +415,8 @@ def test(args, **kwargs):
 
         feat, gt_heading = seq_dataset.get_test_seq(idx)
         feat = torch.Tensor(feat).to(_device)
-        pred_heading, norm_err = network(feat)
+        with torch.no_grad():
+            pred_heading, norm_err = network(feat)
         pred_heading, norm_err = pred_heading[0].cpu().detach().numpy(), norm_err.item()
 
         if args.out_dir is not None and osp.isdir(args.out_dir):
@@ -566,7 +576,7 @@ if __name__ == '__main__':
               separate_loss (report loss separately for logging)
     float: dropout, max_ori_error (err. threshold for priority grv in degrees)
            max_velocity_norm (filter outliers in training)
-           weights (array of float values) 
+           weights (array of float values)
     '''
     args, unknown_args = parser.parse_known_args()
     np.set_printoptions(formatter={'all': lambda x: '{:.6f}'.format(x)})

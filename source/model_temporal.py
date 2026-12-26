@@ -9,7 +9,7 @@ from tcn import TemporalConvNet
 
 class LSTMSeqNetwork(torch.nn.Module):
     def __init__(self, input_size, out_size, batch_size, device,
-                 lstm_size=100, lstm_layers=3, dropout=0):
+                 lstm_size=100, lstm_layers=3, dropout=0, bidirectional=False):
         """
         Simple LSTM network
         Input: torch array [batch x frames x input_size]
@@ -31,8 +31,11 @@ class LSTMSeqNetwork(torch.nn.Module):
         self.batch_size = batch_size
         self.device = device
 
-        self.lstm = torch.nn.LSTM(self.input_size, self.lstm_size, self.num_layers, batch_first=True, dropout=dropout)
-        self.linear1 = torch.nn.Linear(self.lstm_size, self.output_size * 5)
+        # bidirectional (offline / smoother use only): the output at t also sees the future
+        self.num_dir = 2 if bidirectional else 1
+        self.lstm = torch.nn.LSTM(self.input_size, self.lstm_size, self.num_layers, batch_first=True, dropout=dropout,
+                                  bidirectional=bidirectional)
+        self.linear1 = torch.nn.Linear(self.lstm_size * self.num_dir, self.output_size * 5)
         self.linear2 = torch.nn.Linear(self.output_size*5, self.output_size)
         self.hidden = self.init_weights()
 
@@ -43,8 +46,8 @@ class LSTMSeqNetwork(torch.nn.Module):
         return output
 
     def init_weights(self):
-        h0 = torch.zeros(self.num_layers, self.batch_size, self.lstm_size)
-        c0 = torch.zeros(self.num_layers, self.batch_size, self.lstm_size)
+        h0 = torch.zeros(self.num_layers * getattr(self, 'num_dir', 1), self.batch_size, self.lstm_size)
+        c0 = torch.zeros(self.num_layers * getattr(self, 'num_dir', 1), self.batch_size, self.lstm_size)
         h0 = h0.to(self.device)
         c0 = c0.to(self.device)
         return Variable(h0), Variable(c0)

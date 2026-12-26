@@ -89,7 +89,7 @@ def load_config(default_config, args, unknown_args):
 
     def add_missing_config(dictionary, remove=False):
         for key in values:
-            if values[key] in [None, False] and key in dictionary:
+            if (values[key] is None or values[key] is False) and key in dictionary:
                 values[key] = dictionary[key]
                 if remove:
                     del dictionary[key]

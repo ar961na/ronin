@@ -3,10 +3,9 @@ import quaternion
 import math
 
 from numba import jit
-from scipy.ndimage.filters import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d
 
 
-@jit
 def change_cf(ori, vectors):
     """
     Euler-Rodrigous formula v'=v+2s(rxv)+2rx(rxv)
@@ -92,9 +91,8 @@ class RandomHoriRotateSeq:
         self.i_f = input_format
         self.o_f = output_format
 
-    @jit
     def __call__(self, feature, target):
-        a = np.random.random() * 2 * np.math.pi
+        a = np.random.random() * 2 * math.pi
         # print("Rotating by {} degrees", a/np.math.pi * 180)
         t = np.array([np.cos(a), 0, 0, np.sin(a)])
 
@@ -112,3 +110,24 @@ class RandomHoriRotateSeq:
                 target[:, self.o_f[i]: self.o_f[i + 1]] = change_cf(t, vector)[:, :2]
 
         return feature.astype(np.float32), target.astype(np.float32)
+
+
+class RandomTimeReverseSeq:
+    def __init__(self, p, gyro_slice=slice(0, 3), flip_target=True):
+        """
+        With probability p, play the window backwards (REPORT H9). For global-frame IMU features the reversed window
+        is the kinematics of the same path walked backwards: angular rate changes sign, specific force does not, the
+        velocity (course target) turns by 180 deg while the facing stays. flip_target: negate the target vector
+        (course target); False for the facing target (only reversed in time).
+        """
+        self.p, self.g, self.flip = p, gyro_slice, flip_target
+
+    def __call__(self, feature, target):
+        if np.random.random() >= self.p:
+            return feature, target
+        feature = feature[::-1].copy()
+        feature[:, self.g] *= -1
+        target = target[::-1].copy()
+        if self.flip:
+            target = -target
+        return feature, target

@@ -50,3 +50,20 @@ Optionally, you can write a custom dataloader (E.g: soure/data_ridi.py) to load 
 ### Citation
 Please cite the following paper is you use the code, paper or data:  
 [Herath, S., Yan, H. and Furukawa, Y., 2020, May. RoNIN: Robust Neural Inertial Navigation in the Wild: Benchmark, Evaluations, & New Methods. In 2020 IEEE International Conference on Robotics and Automation (ICRA) (pp. 3146-3152). IEEE.](https://ieeexplore.ieee.org/abstract/document/9196860)
+
+### Public phone course benchmark
+
+Train RoNIN ResNet-18 and a course LSTM on public recordings. Fine-tune the LSTM
+with a drift loss and compare both networks and their ensemble on unseen subjects.
+
+```sh
+python -m pip install -r requirements.txt
+python extensions/prepare_public_data.py --download
+python extensions/run_public_course.py --output runs/public_course
+```
+
+The runner records its split lists, configuration, commands, logs, checkpoints,
+and per-recording metrics. The training split excludes a007_3, which is absent
+from the official deposit. Predictions use the published initial frame calibration.
+Angular scores match moving intervals with valid directions across all variants.
+Trajectory RMSE uses each full sequence and common ResNet distances.
