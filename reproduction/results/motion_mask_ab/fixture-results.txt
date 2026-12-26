@@ -1,0 +1,1 @@
+Stationary, mixed motion, centered edges and crop/rotation alignment passed.

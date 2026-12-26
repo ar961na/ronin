@@ -1,0 +1,36 @@
+{
+  "split_sha256": "5ce01465a9dc2514436fb3f359aea82265a6f62f2e2e702757d82c4d5104e7d2",
+  "recordings": [
+    "a000_6",
+    "a000_8",
+    "a000_9",
+    "a009_2",
+    "a014_3",
+    "a015_2",
+    "a021_3",
+    "a026_1",
+    "a028_1",
+    "a038_1",
+    "a039_1",
+    "a039_2",
+    "a045_2",
+    "a047_1",
+    "a056_1",
+    "a056_3"
+  ],
+  "checkpoints": {
+    "runs/public_full/resnet/checkpoints/checkpoint_8.pt": "9bbd492f27b8ec0c9d27a0dbda888dcbb2f34142fa478d798c1559d1440265c6",
+    "runs/public_full/course/checkpoints/checkpoint_3.pt": "c442ac43c42e7f782e5de38666a6b0903c73f942f6b2380a5e0b98b4b161e9f5",
+    "runs/public_full/course/checkpoints/checkpoint_7.pt": "92c9d67fcb239b4f31d878e1bdad16f36c62e095b6f01a0ac3c457b0add9421b"
+  },
+  "plateau": {
+    "minimum_comparable_checkpoints": 3,
+    "course_deg": 0.5,
+    "drift_deg": 0.5,
+    "trajectory_rmse_m": 0.25
+  },
+  "dispatch_course_checkpoints": {
+    "3": "c442ac43c42e7f782e5de38666a6b0903c73f942f6b2380a5e0b98b4b161e9f5",
+    "7": "92c9d67fcb239b4f31d878e1bdad16f36c62e095b6f01a0ac3c457b0add9421b"
+  }
+}

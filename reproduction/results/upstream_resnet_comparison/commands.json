@@ -1,0 +1,29 @@
+[
+  [
+    ".venv/bin/python",
+    "-c",
+    "import sys,runpy,torch,numpy,random;random.seed(2026);numpy.random.seed(2026);torch.manual_seed(2026);torch.set_num_threads(4);torch.set_num_interop_threads(1);sys.argv=sys.argv[1:];sys.path.insert(0,\"source\");runpy.run_path(sys.argv[0],run_name=\"__main__\")",
+    "source/ronin_resnet.py",
+    "--mode",
+    "train",
+    "--dataset",
+    "ronin",
+    "--cpu",
+    "--arch",
+    "resnet18",
+    "--train_list",
+    "runs/upstream_resnet_comparison/train.txt",
+    "--val_list",
+    "runs/upstream_resnet_comparison/val.txt",
+    "--root_dir",
+    "data/public/sequences",
+    "--out_dir",
+    "runs/upstream_resnet_comparison/train_upstream",
+    "--epochs",
+    "9",
+    "--step_size",
+    "100",
+    "--batch_size",
+    "16"
+  ]
+]

@@ -1,0 +1,177 @@
+{
+  "seed": 2601,
+  "epochs": 2,
+  "updates_per_arm": 128,
+  "batch_size": 2,
+  "lr": 0.0003,
+  "checkpoint_sha256": "1e5e5bdfa1d4b31d896e867289d394d7ef6a7fcd66b1aa3ae4cc2e09b34ff8d8",
+  "train_frames": {
+    "A": "gyro_yaw",
+    "B": "anchored_fused"
+  },
+  "inference_frame": "gyro_yaw",
+  "tau_seconds": 60,
+  "resnet_checkpoint_sha256": "9bbd492f27b8ec0c9d27a0dbda888dcbb2f34142fa478d798c1559d1440265c6",
+  "train": [
+    "a001_1",
+    "a001_3",
+    "a002_1",
+    "a002_2",
+    "a003_1",
+    "a003_2",
+    "a004_2",
+    "a005_1",
+    "a007_2",
+    "a009_3",
+    "a010_1",
+    "a010_3",
+    "a011_1",
+    "a011_3",
+    "a012_1",
+    "a012_3",
+    "a013_1",
+    "a013_3",
+    "a014_1",
+    "a015_1",
+    "a015_3",
+    "a016_3",
+    "a017_1",
+    "a017_3",
+    "a018_1",
+    "a018_2",
+    "a018_3",
+    "a020_1",
+    "a020_3",
+    "a021_1",
+    "a022_1",
+    "a022_3",
+    "a023_2",
+    "a023_3",
+    "a025_1",
+    "a025_3",
+    "a026_3",
+    "a027_1",
+    "a027_3",
+    "a028_3",
+    "a030_1",
+    "a031_1",
+    "a031_3",
+    "a033_1",
+    "a033_3",
+    "a034_1",
+    "a034_2",
+    "a034_3",
+    "a035_1",
+    "a036_1",
+    "a036_3",
+    "a037_3",
+    "a038_3",
+    "a040_2",
+    "a040_3",
+    "a043_1",
+    "a043_3",
+    "a044_1",
+    "a044_3",
+    "a045_1",
+    "a045_3",
+    "a046_1",
+    "a046_3",
+    "a047_3",
+    "a000_1",
+    "a000_10",
+    "a000_2",
+    "a000_3",
+    "a000_4",
+    "a000_5",
+    "a059_1",
+    "a059_3"
+  ],
+  "val": [
+    "a000_6",
+    "a000_8",
+    "a000_9",
+    "a009_2",
+    "a014_3",
+    "a015_2",
+    "a021_3",
+    "a026_1",
+    "a028_1",
+    "a038_1",
+    "a039_1",
+    "a039_2",
+    "a045_2",
+    "a047_1",
+    "a056_1",
+    "a056_3"
+  ],
+  "command": [
+    ".venv/bin/python",
+    "runs/fused_frame_ab/code/extensions/mask_ab.py"
+  ],
+  "cached_exports": {
+    "a000_6": {
+      "velocity": "c418f7e79c85f4aa2302ec15a6627ea47bee5d6e72f337f061668397efdf415b",
+      "course_7": "8cc3290910c960ac8efdebc8f5d91fce55ddf0d2b42fbcf9ee36f6a727de00dc"
+    },
+    "a000_8": {
+      "velocity": "02554c11147ab9a4a76bba17bd55dd46e9752a9a9d60e73394d43b87f2980d0c",
+      "course_7": "1db5c3919db45a943f6c6d83410d97726540a2ff3a1d642218f7f875734c19ae"
+    },
+    "a000_9": {
+      "velocity": "719abe45a48279128d5eed8cc4ad0dc80584533e1197aed2b8e68aa48875c84e",
+      "course_7": "dc47655480b6f1db0931d832d2e2ab9568cd3429ea759f13e2ffe406c3d247b6"
+    },
+    "a009_2": {
+      "velocity": "1cf55f85da72349519310987294ae631d4a50fbd6f7f8cbc0a184f6a39535646",
+      "course_7": "330f0d62eb602cb8095e23da9361691c6270319f53c2a279de462bd9b4752702"
+    },
+    "a014_3": {
+      "velocity": "c4fe3ac6ec71264145dc4856e0e5a3d12b66757c028d58adee071846df1ce98b",
+      "course_7": "43c7d475b345fdd6d353b5b5d2b463b979a9d2b26905e874df72756e2932712a"
+    },
+    "a015_2": {
+      "velocity": "f8878491201dbd86c22d0d8e9adf438ab0dbeec066f4d38e6dfb73d57a54e8d5",
+      "course_7": "4657ccd1e6fa8b0c6c1dcb2a882bd6870165be5828cbb47910df571966312672"
+    },
+    "a021_3": {
+      "velocity": "1aca744cd3b9ef034410c107e9c639878f1aa9e52682f3762c1864f51cccea6a",
+      "course_7": "832d79e29e60bffa2462f88ade41e6e19f1a624f9cbe6716a9a40b7835595990"
+    },
+    "a026_1": {
+      "velocity": "0b4b2da5bff9b3a443828e8f9ebb29ff3d74be7442cebb44d44c9130b80c385d",
+      "course_7": "c8e7a04e5a99c4034a08b7c98b312fb943f33965f9ec24a95be0e2cf7f4ef1c7"
+    },
+    "a028_1": {
+      "velocity": "1ebfb3a54b47d104b009c22f63b0232da78f449fef424072e07acb7e238ba8de",
+      "course_7": "65dd842cdd72b1e3e21128a810e22c6588f1d9074fe32c4e432c2fa50e4f9364"
+    },
+    "a038_1": {
+      "velocity": "91a97a830d7698dfa04c55daf3f6308f8093bc53af76569876e06d4b15a774bb",
+      "course_7": "3998a3bd750a6f4eb024abbf8e3b3fd35019dd6b540a53cd641701cca710b107"
+    },
+    "a039_1": {
+      "velocity": "ac052108b3422770213d46f0c43de60c15823fc378f2ac9a8f3f6d0ab369b4b6",
+      "course_7": "3ec5916b4b154c1490e74e6f562ca6f1295c5abce736183e96403ef36a9e6106"
+    },
+    "a039_2": {
+      "velocity": "76e208d64f800f66f38669fb7034582f7510a5ff9300dc932384e4f9819906a2",
+      "course_7": "96750cd4b206253ca56bbcef60a08113a9f86122548b898f31c82a97bf981f41"
+    },
+    "a045_2": {
+      "velocity": "ca018e9997f55f30fead227b1bb6d3908907a25f0ace4c89d8642bd64cc1e4a9",
+      "course_7": "750d199774d6aaf5f3e041de511e840f083cf53b7fe82f6dbaf25860f83d9fbd"
+    },
+    "a047_1": {
+      "velocity": "62bda6ed0ff78dffe980ea6095d5ec7e2d4c946ad42aefdc918a772b7028fc5d",
+      "course_7": "c7e97cc16f90815951943b8756a810f1ce9a6869636137eb5dc1656c457e18a7"
+    },
+    "a056_1": {
+      "velocity": "e0cc861f1b14d055f08b0052453560b5cbecd03ecc8b13258e9eb8aba392b977",
+      "course_7": "54116dfc40ed1b835588551e110a95a079768ed0845de3b3d2b01bcbb05acc63"
+    },
+    "a056_3": {
+      "velocity": "f2f5080c5bad6ad36c2fa38f6d5d9b66a29f4306484ba41ab1dbbbc278cf1e7b",
+      "course_7": "294eb01dcf61ac2b53a392a2d65710b789142b20a7f06316c123cc5363035b23"
+    }
+  }
+}

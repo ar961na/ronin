@@ -67,3 +67,5 @@ and per-recording metrics. The training split excludes a007_3, which is absent
 from the official deposit. Predictions use the published initial frame calibration.
 Angular scores match moving intervals with valid directions across all variants.
 Trajectory RMSE uses each full sequence and common ResNet distances.
+
+Development results and handoff: [REPORT.md](REPORT.md) · [REPRODUCTION.md](REPRODUCTION.md) · [TO-DO.md](TO-DO.md).
